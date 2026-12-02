@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17152f">
+<title>پاتوق ۲</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111126;color:white;font-family:Tahoma,Arial}
+header{padding:28px 20px;background:linear-gradient(130deg,#25206b,#762bd0);border-radius:0 0 28px 28px}
+h1{font-size:30px;margin:8px 0}
+p{color:#d9d4ff}
+main{padding:18px}
+.card{background:#211e42;padding:20px;margin:14px 0;border-radius:18px}
+button{background:#7545e8;color:white;border:0;border-radius:12px;padding:13px;font-size:15px;cursor:pointer}
+input{width:100%;padding:14px;border:0;border-radius:12px;margin:8px 0;font-size:15px}
+nav{display:flex;justify-content:space-around;position:fixed;bottom:0;background:#211e42;width:100%;padding:15px 3px}
+nav button{padding:10px;font-size:13px}
+.page{display:none}.active{display:block}
+</style>
+</head>
+<body>
+<header>
+<div>💜 شبکه اجتماعی سرگرمی</div>
+<h1>پاتوق ۲</h1>
+<p>دوستی، چت، بازی و سرگرمی در یک جا!</p>
+</header>
+<main>
+<section id="home" class="page active">
+<div class="card">
+<h2>👋 خوش آمدی به پاتوق ۲</h2>
+<p>اینجا جای دوست پیدا کردن و سرگرمی است.</p>
+</div>
+<div class="card">
+<h3>💬 گفتگوی دوستانه</h3>
+<button onclick="show('chat')">ورود به چت</button>
+</div>
+<div class="card">
+<h3>🎮 بازی و سرگرمی</h3>
+<button onclick="show('games')">شروع بازی</button>
+</div>
+<div class="card">
+<h3>👤 پروفایل من</h3>
+<button onclick="show('profile')">پروفایل</button>
+</div>
+</section>
+<section id="chat" class="page">
+<div class="card">
+<h2>💬 چت پاتوق</h2>
+<div id="messages">به پاتوق ۲ خوش آمدی 💜</div>
+<input id="msg" placeholder="پیامت را بنویس...">
+<button onclick="send()">ارسال پیام</button>
+</div>
+</section>
+<section id="games" class="page">
+<div class="card">
+<h2>🎲 تاس بازی</h2>
+<div id="dice" style="font-size:55px">🎲</div>
+<button onclick="roll()">انداختن تاس</button>
+</div>
+</section>
+<section id="profile" class="page">
+<div class="card">
+<h2>👤 پروفایل من</h2>
+<input id="username" placeholder="نام خودت را بنویس">
+<button onclick="save()">ذخیره نام</button>
+<p id="welcome"></p>
+</div>
+</section>
+</main>
+<nav>
+<button onclick="show('home')">🏠 خانه</button>
+<button onclick="show('chat')">💬 چت</button>
+<button onclick="show('games')">🎮 بازی</button>
+<button onclick="show('profile')">👤 من</button>
+</nav>
+<script>
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function send(){
+let m=document.getElementById('msg');
+if(!m.value.trim())return;
+document.getElementById('messages').innerHTML+=
+'<p>💬 '+m.value.replace(/[&<>"']/g,'')+'</p>';
+m.value='';
+}
+function roll(){
+document.getElementById('dice').textContent=
+['⚀','⚁','⚂','⚃','⚄','⚅'][Math.floor(Math.random()*6)];
+}
+function save(){
+let n=document.getElementById('username').value;
+localStorage.setItem('patooghName',n);
+document.getElementById('welcome').textContent='سلام '+n+' عزیز! 💜';
+}
+</script>
+</body>
+</html>
